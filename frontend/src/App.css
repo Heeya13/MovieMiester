@@ -1,0 +1,335 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f9f7f4;
+  color: #1c1917;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────
+   Empty / landing state
+───────────────────────────────────────── */
+
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 24px;
+  z-index: 2;
+  background: #f9f7f4;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.has-chatted .empty-state {
+  opacity: 0;
+  transform: scale(0.97) translateY(-18px);
+  pointer-events: none;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.hero-icon {
+  color: #6C63FF;
+  margin-bottom: 6px;
+}
+
+.hero-title {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(130deg, #6C63FF 0%, #4F8EF7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: #9a9085;
+  font-weight: 400;
+}
+
+.empty-input-wrap {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.suggestions-dropdown {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e4ddd6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #3a3530;
+  border-bottom: 1px solid #ede8e1;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background: #f7f3ee;
+}
+
+.suggestion-icon {
+  color: #9a9085;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   Chat state
+───────────────────────────────────────── */
+
+.chat-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+  background: #f9f7f4;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+}
+
+.has-chatted .chat-state {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-bottom: 1px solid #e4ddd6;
+  font-size: 15px;
+  font-weight: 700;
+  color: #6C63FF;
+  flex-shrink: 0;
+  background: #f3efea;
+}
+
+/* ─────────────────────────────────────────
+   Messages
+───────────────────────────────────────── */
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.messages::-webkit-scrollbar { width: 4px; }
+.messages::-webkit-scrollbar-track { background: transparent; }
+.messages::-webkit-scrollbar-thumb {
+  background: #d8d2c8;
+  border-radius: 4px;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6C63FF, #4F8EF7);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.bubble {
+  padding: 10px 0;
+  border-radius: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 640px;
+}
+
+/* Assistant — no bubble, just text on the cream background */
+.message.assistant .bubble {
+  background: transparent;
+  border: none;
+  color: #1c1917;
+  padding: 2px 0;
+}
+
+/* User — subtle warm rounded bubble */
+.message.user .bubble {
+  background: #ece7df;
+  color: #1c1917;
+  padding: 10px 16px;
+  border-radius: 18px;
+  border-bottom-right-radius: 4px;
+  font-size: 14px;
+}
+
+.bubble.typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b0a89e;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.bubble p { margin-bottom: 10px; }
+.bubble p:last-child { margin-bottom: 0; }
+.bubble strong { color: #1c1917; font-weight: 600; }
+.bubble ol, .bubble ul { padding-left: 22px; margin-top: 4px; }
+.bubble li { margin-bottom: 6px; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+  color: #6C63FF;
+}
+
+/* ─────────────────────────────────────────
+   Input area — centered to match messages
+───────────────────────────────────────── */
+
+.input-area {
+  display: flex;
+  justify-content: center;
+  padding: 14px 24px 24px;
+  border-top: 1px solid #e4ddd6;
+  background: #f3efea;
+  flex-shrink: 0;
+}
+
+.input-inner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 720px;
+}
+
+textarea {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #ddd8d0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #1c1917;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+  max-height: 130px;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+textarea:focus {
+  border-color: #6C63FF;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+}
+
+textarea::placeholder {
+  color: #c0b8ae;
+}
+
+textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.send-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6C63FF, #4F8EF7);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  transition: opacity 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.send-btn:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+}
+
+.send-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: none;
+}
